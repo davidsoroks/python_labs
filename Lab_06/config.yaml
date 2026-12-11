@@ -1,0 +1,20 @@
+schema_version: 1
+
+input:
+  path: data/books.csv
+
+output:
+  path: output/books.json
+  errors_path: output/invalid_records.csv
+  backup: true
+
+processing:
+  min_year: 1800
+  max_year: 2026
+  skip_invalid: true   # true — tolerant mode, false — strict mode
+
+logging:
+  level: INFO
+  path: logs/application.log
+  max_bytes: 1000000
+  backup_count: 3
